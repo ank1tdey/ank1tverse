@@ -3,9 +3,10 @@
 import { useLayoutEffect, useRef } from 'react';
 import Magnet from './reactbits/Magnet/Magnet';
 import MediaBox from './MediaBox';
-import { intro, showreel } from '@/lib/content';
+import { intro } from '@/lib/content';
 import { ratioValue } from '@/lib/links';
 import { gsap, prefersReducedMotion } from '@/lib/motion';
+import { visibleShowreel as showreel } from '@/lib/visible';
 
 // The intro line, then a row of boxes for reels, videos and images that fly
 // in from depth and settle into place as you scroll.
@@ -13,7 +14,7 @@ export default function Intro() {
   const reelRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return undefined;
+    if (prefersReducedMotion() || !reelRef.current) return undefined;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.reel-item',
@@ -55,25 +56,24 @@ export default function Intro() {
               {intro.primary}
             </a>
           </Magnet>
-          <a className="btn btn-ghost" href={intro.secondaryHref}>
-            {intro.secondary}
-          </a>
         </div>
       </div>
 
-      <div ref={reelRef} className="reel" style={{ '--reel-cols': columns }}>
-        {showreel.map((item, i) => (
-          <div key={i} className="reel-item" style={{ aspectRatio: item.ratio }}>
-            <MediaBox
-              type={item.type}
-              src={item.src}
-              poster={item.poster}
-              ratio={item.ratio}
-              label={item.label}
-            />
-          </div>
-        ))}
-      </div>
+      {showreel.length > 0 ? (
+        <div ref={reelRef} className="reel" style={{ '--reel-cols': columns }}>
+          {showreel.map((item, i) => (
+            <div key={i} className="reel-item" style={{ aspectRatio: item.ratio }}>
+              <MediaBox
+                type={item.type}
+                src={item.src}
+                poster={item.poster}
+                ratio={item.ratio}
+                label={item.label}
+              />
+            </div>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

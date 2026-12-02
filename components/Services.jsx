@@ -1,4 +1,4 @@
-import { services } from '@/lib/content';
+import { services, servicesSection } from '@/lib/content';
 
 // Laid out like film credits: what it is on the left, what you get on the right.
 export default function Services() {
@@ -6,7 +6,7 @@ export default function Services() {
     <section id="services" className="section" aria-labelledby="services-title">
       <div className="wrap">
         <h2 id="services-title" className="t-h2 center">
-          What I make
+          {servicesSection.title}
         </h2>
         <dl className="credits">
           {services.map(service => (

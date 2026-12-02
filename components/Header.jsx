@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Magnet from './reactbits/Magnet/Magnet';
 import AdLogo from './AdLogo';
-import { nav, site } from '@/lib/content';
+import { headerButton, nav, site } from '@/lib/content';
 
 // Links sit on top on every screen size; the bar turns solid once you scroll.
 export default function Header() {
@@ -29,8 +29,8 @@ export default function Header() {
             </a>
           ))}
           <Magnet padding={50} magnetStrength={4} wrapperClassName="nav-cta-wrap">
-            <a className="btn btn-screen nav-cta" href="#contact">
-              Start a project
+            <a className="btn btn-screen nav-cta" href={headerButton.href}>
+              {headerButton.label}
             </a>
           </Magnet>
         </nav>

@@ -1,15 +1,15 @@
 import '@fontsource-variable/archivo/wdth.css';
 import 'lenis/dist/lenis.css';
 import './globals.css';
+import { seo, site, socials } from '@/lib/content';
 
-const url = 'https://ank1tverse.tech/';
-const description =
-  'Ankit Dey designs brands, builds websites and tells stories, from Kolkata, for small businesses, startups and individuals.';
+// The address and the words here come from `seo` in lib/content.js.
+const url = seo.url;
 
 export const metadata = {
   metadataBase: new URL(url),
-  title: 'Ankit Dey | Designer & storyteller in Kolkata',
-  description,
+  title: seo.title,
+  description: seo.description,
   alternates: { canonical: url },
   // The AD mark everywhere: browser tabs, iPhone home screen, Android, search results.
   icons: {
@@ -24,8 +24,8 @@ export const metadata = {
   openGraph: {
     type: 'website',
     url,
-    title: 'Ankit Dey | Designer & storyteller',
-    description: 'I design brands, build websites and tell stories.',
+    title: seo.shareTitle,
+    description: seo.shareText,
     images: [{ url: '/og.jpg', width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image' },
@@ -38,17 +38,12 @@ export const viewport = {
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Ankit Dey',
-  jobTitle: 'Designer & storyteller',
+  name: site.name,
+  jobTitle: site.tagline,
   url,
-  email: 'mailto:ankitdeypersonal@gmail.com',
+  email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressCountry: 'IN' },
-  sameAs: [
-    'https://www.behance.net/anki1tdey',
-    'https://www.linkedin.com/in/ank1tdey/',
-    'https://www.instagram.com/ank1tcore/',
-    'https://github.com/ank1tdey',
-  ],
+  sameAs: socials.map(social => social.href),
 };
 
 export default function RootLayout({ children }) {

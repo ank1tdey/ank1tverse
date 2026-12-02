@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import Header from './Header';
 import Hero from './Hero';
 import Intro from './Intro';
-import Projects from './Projects';
 import Services from './Services';
 import Approach from './Approach';
 import About from './About';
@@ -24,7 +23,6 @@ export default function Site() {
       <main id="main">
         <Hero />
         <Intro />
-        <Projects />
         <Services />
         <Approach />
         <About />

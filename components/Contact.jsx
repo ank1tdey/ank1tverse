@@ -103,22 +103,16 @@ export default function Contact() {
           <h3 className="t-h3">{contact.formTitle}</h3>
           <div className="form-grid">
             <div className="field">
-              <label htmlFor="f-name">Your name</label>
+              <label htmlFor="f-name">{contact.nameLabel}</label>
               <input id="f-name" name="name" autoComplete="name" required />
             </div>
             <div className="field">
-              <label htmlFor="f-email">Your email (optional)</label>
+              <label htmlFor="f-email">{contact.emailFieldLabel}</label>
               <input id="f-email" name="email" type="email" autoComplete="email" />
             </div>
             <div className="field field-full">
-              <label htmlFor="f-message">What do you need?</label>
-              <textarea
-                id="f-message"
-                name="message"
-                rows={4}
-                required
-                placeholder="A logo for my café, a website for my studio, posts for a launch…"
-              />
+              <label htmlFor="f-message">{contact.messageLabel}</label>
+              <textarea id="f-message" name="message" rows={4} required placeholder={contact.messagePlaceholder} />
             </div>
           </div>
           <div className="form-actions">
@@ -127,10 +121,10 @@ export default function Contact() {
             </button>
             {fallbackUrl ? (
               <a className="text-link" href={fallbackUrl} target="_blank" rel="noopener noreferrer">
-                Your message is ready. Open WhatsApp to send it.
+                {contact.fallbackText}
               </a>
             ) : (
-              <p className="form-note">Opens WhatsApp with your message ready to send.</p>
+              <p className="form-note">{contact.formNote}</p>
             )}
           </div>
         </form>
@@ -145,7 +139,9 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <span className="footer-meta">© {new Date().getFullYear()} Ankit Dey. Made in Kolkata.</span>
+          <span className="footer-meta">
+            © {new Date().getFullYear()} {site.name}. {contact.footerText}
+          </span>
         </footer>
       </div>
     </section>
